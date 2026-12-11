@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Support Ticket Selenium Tests">
+    <test name="Ticket Workflow">
+        <classes>
+            <class name="tests.TicketWorkflowTest"/>
+        </classes>
+    </test>
+</suite>
