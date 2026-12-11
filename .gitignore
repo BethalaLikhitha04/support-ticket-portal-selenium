@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+*.pyc
+*.db
+*.sqlite*
+target/
+*.class
+test-output/
+.env

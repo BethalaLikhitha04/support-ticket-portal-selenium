@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+<style>
+  .heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 10px; align-items: end; margin-bottom: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
+  select { min-height: 40px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; background: white; }
+  .panel { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 13px 14px; border-top: 1px solid #edf0f5; text-align: left; white-space: nowrap; }
+  th { border-top: 0; background: #f8fafc; color: var(--muted); font-size: 12px; }
+  .empty { padding: 40px; text-align: center; }
+  @media (max-width: 750px) { .filters { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<div class="heading">
+  <div><h1>Support tickets</h1><p class="muted">Track requests and assignments.</p></div>
+  <a class="button" href="{{ url_for('create') }}">Create ticket</a>
+</div>
+
+<form class="filters" method="get" action="{{ url_for('index') }}">
+  <label>Status
+    <select name="status" id="filter-status">
+      <option value="">All statuses</option>
+      {% for option in statuses %}<option value="{{ option }}" {% if filters.status == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Priority
+    <select name="priority" id="filter-priority">
+      <option value="">All priorities</option>
+      {% for option in priorities %}<option value="{{ option }}" {% if filters.priority == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Category
+    <select name="category" id="filter-category">
+      <option value="">All categories</option>
+      {% for option in categories %}<option value="{{ option }}" {% if filters.category == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Assignee
+    <select name="assignee" id="filter-assignee">
+      <option value="">All assignees</option>
+      {% for option in assignees %}<option value="{{ option }}" {% if filters.assignee == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+    </select>
+  </label>
+  <div><button class="button" type="submit">Filter</button> <a href="{{ url_for('index') }}">Clear</a></div>
+</form>
+
+<section class="panel">
+  {% if tickets %}
+  <table>
+    <thead><tr><th>Ticket</th><th>Requester</th><th>Category</th><th>Assignee</th><th>Priority</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for ticket in tickets %}
+      <tr>
+        <td><a href="{{ url_for('detail', ticket_id=ticket.id) }}">#{{ ticket.id }} · {{ ticket.title }}</a></td>
+        <td>{{ ticket.requester_name }}<br><span class="muted">{{ ticket.requester_email }}</span></td>
+        <td>{{ ticket.category }}</td>
+        <td>{{ ticket.assignee }}</td>
+        <td>{{ ticket.priority }}</td>
+        <td>{{ ticket.status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty"><h2>No matching tickets</h2><p class="muted">Change the filters or create a new request.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

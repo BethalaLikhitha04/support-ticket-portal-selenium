@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Create ticket{% endblock %}
+{% block content %}
+<style>
+  .form { max-width: 760px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .wide { grid-column: 1 / -1; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+  input, select, textarea { width: 100%; min-height: 40px; padding: 9px; border: 1px solid #cbd5e1; border-radius: 5px; font: inherit; }
+  textarea { resize: vertical; }
+  .error { color: #a32118; font-size: 12px; font-weight: 400; }
+  .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+</style>
+
+<h1>Create a ticket</h1>
+<p class="muted">Enter fictional requester details for this demo.</p>
+
+<form class="form" method="post" action="{{ url_for('create') }}" novalidate>
+  <div class="grid">
+    <label class="wide">Title
+      <input id="title" name="title" value="{{ ticket.get('title', '') }}" maxlength="120" required>
+      {% if errors.get('title') %}<span class="error">{{ errors.title }}</span>{% endif %}
+    </label>
+    <label>Requester name
+      <input id="requester_name" name="requester_name" value="{{ ticket.get('requester_name', '') }}" required>
+      {% if errors.get('requester_name') %}<span class="error">{{ errors.requester_name }}</span>{% endif %}
+    </label>
+    <label>Requester email
+      <input id="requester_email" name="requester_email" type="email" value="{{ ticket.get('requester_email', '') }}" required>
+      {% if errors.get('requester_email') %}<span class="error">{{ errors.requester_email }}</span>{% endif %}
+    </label>
+    <label>Category
+      <select id="category" name="category">
+        {% for option in categories %}<option value="{{ option }}" {% if ticket.get('category', 'General Support') == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+      </select>
+      {% if errors.get('category') %}<span class="error">{{ errors.category }}</span>{% endif %}
+    </label>
+    <label>Priority
+      <select id="priority" name="priority">
+        {% for option in priorities %}<option value="{{ option }}" {% if ticket.get('priority', 'Medium') == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+      </select>
+      {% if errors.get('priority') %}<span class="error">{{ errors.priority }}</span>{% endif %}
+    </label>
+    <label>Assignee
+      <select id="assignee" name="assignee">
+        {% for option in assignees %}<option value="{{ option }}" {% if ticket.get('assignee', 'Unassigned') == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+      </select>
+      {% if errors.get('assignee') %}<span class="error">{{ errors.assignee }}</span>{% endif %}
+    </label>
+    <label class="wide">Description
+      <textarea id="description" name="description" rows="6" required>{{ ticket.get('description', '') }}</textarea>
+      {% if errors.get('description') %}<span class="error">{{ errors.description }}</span>{% endif %}
+    </label>
+  </div>
+  <div class="actions">
+    <a class="button button-secondary" href="{{ url_for('index') }}">Cancel</a>
+    <button class="button" type="submit">Submit ticket</button>
+  </div>
+</form>
+{% endblock %}

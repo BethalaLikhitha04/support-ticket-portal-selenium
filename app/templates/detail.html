@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<style>
+  .breadcrumb { margin-bottom: 18px; color: var(--muted); }
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+  .panel { padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+  .description { white-space: pre-wrap; }
+  .manage-form { display: grid; gap: 12px; }
+  label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; }
+  select { min-height: 40px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; }
+  .wide-button { width: 100%; margin-top: 10px; }
+  .delete-form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+</style>
+
+<div class="breadcrumb"><a href="{{ url_for('index') }}">Tickets</a> / Ticket #{{ ticket.id }}</div>
+<h1>{{ ticket.title }}</h1>
+<p class="muted">Created {{ ticket.created_at }} · {{ ticket.requester_name }} ({{ ticket.requester_email }})</p>
+
+<div class="layout">
+  <section class="panel">
+    <h2>Description</h2>
+    <p class="description">{{ ticket.description }}</p>
+    <p><strong>Category:</strong> {{ ticket.category }}</p>
+    <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+  </section>
+
+  <aside class="panel">
+    <h2>Manage ticket</h2>
+    <form class="manage-form" method="post" action="{{ url_for('update', ticket_id=ticket.id) }}">
+      <label>Status
+        <select id="status" name="status">
+          {% for option in statuses %}<option value="{{ option }}" {% if ticket.status == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Assignee
+        <select id="assignee" name="assignee">
+          {% for option in assignees %}<option value="{{ option }}" {% if ticket.assignee == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="button wide-button" type="submit">Save changes</button>
+    </form>
+    <form class="delete-form" method="post" action="{{ url_for('delete', ticket_id=ticket.id) }}" onsubmit="return confirm('Delete this ticket?');">
+      <button class="button button-danger wide-button" type="submit">Delete ticket</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}
