@@ -8,7 +8,7 @@ This repository is structured for clarity and readability, uses only sample/plac
 
 ## Project Structure
 
-`text
+```text
 support-ticket-portal-selenium/
 ├── app/
 │   ├── app.py                 # Flask routes, request handling, and flash messages
